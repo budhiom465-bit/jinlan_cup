@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026锦兰杯高中足球邀请赛（武汉）</title>
+<style>
+:root {
+  --blue: #50d8fe;
+  --blue-dark: #0891b2;
+  --blue-light: #d5f3fe;
+  --blue-pale: #ebf9ff;
+  --red: #ce403f;
+  --red-light: #fce8e8;
+  --gold: #945500;
+  --gold-light: #fef6ed;
+  --gold-bg: #fdf1e0;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --border: #e2e8f0;
+  --bg: #f7f8fc;
+  --white: #ffffff;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.10);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --nav-h: 64px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; }
+
+/* ======== NAV ======== */
+.nav {
+  position:sticky; top:0; z-index:500;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  height:var(--nav-h);
+  box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+.nav-inner {
+  max-width:1100px; margin:0 auto; padding:0 24px;
+  height:100%;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav-logo {
+  display:flex; align-items:center; gap:10px;
+  font-weight:700; font-size:1.05em; color:var(--text);
+  cursor:pointer; flex-shrink:0;
+}
+.nav-logo img { height:38px; width:auto; }
+.nav-logo span { white-space:nowrap; }
+.nav-links { display:flex; gap:4px; list-style:none; }
+.nav-links a {
+  display:block; padding:8px 14px;
+  font-size:0.88em; font-weight:500; color:var(--text-light);
+  border-radius:8px; transition:all 0.2s;
+  cursor:pointer; white-space:nowrap;
+}
+.nav-links a:hover { background:var(--blue-pale); color:var(--blue-dark); }
+.nav-links a.active { background:var(--blue); color:#fff; }
+.nav-hamburger { display:none; cursor:pointer; padding:8px; border:none; background:none; }
+.nav-hamburger span {
+  display:block; width:24px; height:2.5px; background:var(--text);
+  margin:5px 0; transition:all 0.3s; border-radius:2px;
+}
+
+/* ======== CONTAINER ======== */
+.page { display:none; }
+.page.active { display:block; }
+.container { max-width:1100px; margin:0 auto; padding:0 24px; }
+.section-title {
+  font-size:1.6em; font-weight:700; color:var(--text);
+  margin-bottom:6px;
+}
+.section-subtitle {
+  color:var(--text-light); font-size:0.95em; margin-bottom:28px;
+}
+
+/* ======== HOME - HERO ======== */
+.hero {
+  text-align:center; padding:50px 24px 40px;
+  background:linear-gradient(180deg,var(--blue-pale) 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--border);
+}
+.hero-logo { height:100px; width:auto; margin-bottom:16px; }
+.hero h1 {
+  font-size:2.4em; font-weight:800; color:var(--text); letter-spacing:1px;
+}
+.hero h1 .hl-blue { color:var(--blue); }
+.hero h1 .hl-red { color:var(--red); }
+.hero-tagline {
+  margin-top:10px; font-size:1.1em; color:var(--text-light);
+  letter-spacing:3px;
+}
+.hero-badge {
+  display:inline-block; margin-top:14px;
+  padding:4px 18px; background:var(--blue); color:#fff;
+  border-radius:20px; font-size:0.85em; font-weight:600;
+}
+
+/* Hero Stats */
+.hero-stats {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  max-width:800px; margin:26px auto 0;
+}
+.hero-stat {
+  background:var(--white); border-radius:var(--radius-sm);
+  padding:16px 12px; text-align:center;
+  box-shadow:var(--shadow); border:1px solid var(--border);
+}
+.hero-stat-num {
+  font-size:1.8em; font-weight:700; color:var(--blue); line-height:1.1;
+}
+.hero-stat-label { font-size:0.82em; color:var(--text-light); margin-top:4px; }
+
+/* Home Content */
+.home-content { padding:36px 0 40px; }
+.about-card {
+  background:var(--white); border-radius:var(--radius);
+  padding:32px; margin-bottom:28px;
+  box-shadow:var(--shadow); border:1px solid var(--border);
+}
+.about-card h2 {
+  font-size:1.25em; font-weight:700; margin-bottom:12px;
+  display:flex; align-items:center; gap:10px;
+}
+.about-card h2 .dot {
+  width:8px; height:8px; border-radius:50%; background:var(--blue);
+}
+.about-card p { color:var(--text-light); font-size:0.95em; line-height:1.8; }
+
+/* News Preview on Home */
+.news-preview h2 {
+  font-size:1.2em; font-weight:700; margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.news-preview h2 .dot {
+  width:8px; height:8px; border-radius:50%; background:var(--blue);
+}
+.news-preview-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.news-mini-card {
+  background:var(--white); border-radius:var(--radius-sm);
+  padding:20px; box-shadow:var(--shadow); border:1px solid var(--border);
+  cursor:pointer; transition:all 0.2s;
+}
+.news-mini-card:hover {
+  border-color:var(--blue-light); transform:translateY(-2px);
+  box-shadow:var(--shadow-lg);
+}
+.news-mini-date { font-size:0.78em; color:var(--text-light); margin-bottom:6px; }
+.news-mini-title { font-weight:600; font-size:0.95em; margin-bottom:6px; }
+.news-mini-excerpt { font-size:0.85em; color:var(--text-light); line-height:1.6; }
+
+/* ======== DRAW SYSTEM (MIGRATED) ======== */
+.format-bar {
+  display:flex; justify-content:center; gap:0;
+  margin-bottom:32px; border-radius:12px; overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.format-step {
+  flex:1; text-align:center; padding:14px 16px;
+  background:var(--white); border-right:1px solid var(--border);
+  font-size:0.92em; font-weight:600; color:var(--text-light);
+  transition:all 0.3s; position:relative;
+}
+.format-step:last-child { border-right:none; }
+.format-step .step-num {
+  display:block; width:28px; height:28px; line-height:28px;
+  margin:0 auto 6px; background:#edf2f7; color:var(--text-light);
+  border-radius:50%; font-size:0.85em; transition:all 0.3s;
+}
+.format-step.active { background:var(--blue-pale); color:#0891b2; }
+.format-step.active .step-num { background:var(--blue); color:#fff; }
+.format-step.done { background:#f0fdf4; color:#166534; }
+.format-step.done .step-num { background:#22c55e; color:#fff; }
+
+.panel {
+  background:var(--white); border-radius:var(--radius);
+  padding:32px; margin-bottom:24px;
+  box-shadow:var(--shadow); border:1px solid var(--border);
+}
+.panel > h2 {
+  font-size:1.35em; font-weight:700; color:var(--text);
+  margin-bottom:8px; display:flex; align-items:center; gap:10px;
+}
+.panel > h2 .icon-dot {
+  width:8px; height:8px; border-radius:50%; background:var(--blue);
+}
+.panel > .subtitle {
+  color:var(--text-light); font-size:0.95em; margin-bottom:24px;
+}
+.teams-section { margin-bottom:24px; }
+.teams-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:12px; cursor:pointer; user-select:none;
+}
+.teams-header h3 {
+  font-size:1em; color:var(--text); display:flex; align-items:center; gap:8px;
+}
+.teams-header h3 .badge {
+  display:inline-block; padding:2px 10px;
+  background:var(--blue-light); color:#0891b2; border-radius:20px; font-size:0.78em;
+}
+.teams-toggle { color:var(--text-light); font-size:0.85em; transition:transform 0.3s; }
+.teams-toggle.open { transform:rotate(180deg); }
+.teams-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:6px; max-height:0; overflow:hidden; transition:max-height 0.4s ease;
+}
+.teams-grid.expanded { max-height:500px; }
+.team-card {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 12px; background:#f8fafc; border-radius:8px;
+  border:1px solid var(--border); font-size:0.9em;
+}
+.team-card-num {
+  width:22px; height:22px; background:var(--blue); color:#fff;
+  border-radius:6px; display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:0.72em; flex-shrink:0;
+}
+.team-card-name { flex:1; font-weight:500; }
+.team-card-tag {
+  padding:1px 7px; background:var(--red-light); color:var(--red);
+  border-radius:10px; font-size:0.66em; font-weight:600; white-space:nowrap; letter-spacing:0.5px;
+}
+.stats-row {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px;
+}
+.stat-card {
+  text-align:center; padding:16px 12px; background:#f8fafc;
+  border-radius:12px; border:1px solid var(--border);
+}
+.stat-num { font-size:1.8em; font-weight:700; color:var(--blue); line-height:1.1; }
+.stat-label { font-size:0.82em; color:var(--text-light); margin-top:4px; }
+.avoid-note {
+  display:flex; align-items:center; gap:10px;
+  padding:14px 18px; background:var(--blue-pale);
+  border:1px solid var(--blue-light); border-radius:12px;
+  margin-bottom:24px; font-size:0.9em; color:#0891b2;
+}
+.avoid-note .icon { font-size:1.2em; flex-shrink:0; }
+
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 28px; border:none; border-radius:10px;
+  font-size:0.95em; font-weight:600; cursor:pointer;
+  transition:all 0.25s; letter-spacing:0.5px;
+}
+.btn-primary { background:var(--blue); color:#fff; }
+.btn-primary:hover {
+  background:#3cc8ee; transform:translateY(-1px);
+  box-shadow:0 4px 16px rgba(80,216,254,0.35);
+}
+.btn-primary:disabled { opacity:0.45; cursor:not-allowed; transform:none; box-shadow:none; }
+.btn-outline { background:#fff; color:var(--text); border:1.5px solid var(--border); }
+.btn-outline:hover { border-color:var(--blue); color:#0891b2; }
+.btn-ghost { background:transparent; color:var(--text-light); }
+.btn-ghost:hover { background:#f1f5f9; color:var(--text); }
+
+.draw-btn-large {
+  padding:16px 48px; font-size:1.1em; border-radius:50px;
+  background:var(--blue); color:#fff; border:none; cursor:pointer;
+  font-weight:700; letter-spacing:1px; transition:all 0.25s;
+  box-shadow:0 4px 20px rgba(80,216,254,0.3);
+}
+.draw-btn-large:hover { background:#3cc8ee; transform:translateY(-2px); box-shadow:0 6px 28px rgba(80,216,254,0.45); }
+.draw-btn-large:disabled { opacity:0.45; cursor:not-allowed; transform:none; box-shadow:none; }
+.draw-center { text-align:center; padding:10px 0; }
+
+.round-block { margin-bottom:28px; }
+.round-header {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:14px; padding-bottom:12px;
+  border-bottom:2px solid var(--blue-light);
+}
+.round-tag {
+  padding:4px 14px; background:var(--blue); color:#fff;
+  border-radius:20px; font-weight:700; font-size:0.9em; white-space:nowrap;
+}
+.round-meta { color:var(--text-light); font-size:0.85em; }
+.match-list { display:flex; flex-direction:column; gap:8px; }
+.match-row {
+  display:flex; align-items:center; gap:14px;
+  padding:13px 18px; background:#f8fafc;
+  border-radius:10px; border:1px solid var(--border); transition:all 0.2s;
+}
+.match-row:hover { background:var(--blue-pale); border-color:var(--blue-light); }
+.match-idx {
+  width:28px; height:28px; background:#edf2f7; color:var(--text-light);
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:0.82em; font-weight:600; flex-shrink:0;
+}
+.match-body { flex:1; display:flex; align-items:center; justify-content:center; gap:20px; font-weight:600; }
+.match-team {
+  flex:1; text-align:center; padding:6px 12px; background:#fff;
+  border:1px solid var(--border); border-radius:8px; font-size:0.95em;
+}
+.match-vs { color:var(--blue); font-weight:700; font-size:0.9em; flex-shrink:0; }
+
+.promotion-box {
+  background:var(--gold-light); border:1px solid #f0d9b5;
+  border-radius:14px; padding:20px 24px; margin-bottom:24px;
+}
+.promotion-box h4 { font-size:1em; color:var(--gold); margin-bottom:12px; }
+.promotion-list { display:flex; flex-direction:column; gap:8px; }
+.promotion-item { display:flex; align-items:center; gap:10px; font-size:0.9em; color:var(--text); }
+.promo-tag { padding:2px 10px; border-radius:10px; font-size:0.78em; font-weight:700; white-space:nowrap; }
+.promo-tag.green { background:#dcfce7; color:#166534; }
+.promo-tag.orange { background:#fff7ed; color:#c2410c; }
+
+.bracket-round { margin-bottom:24px; }
+.bracket-title {
+  font-size:1em; font-weight:700; color:var(--text);
+  margin-bottom:14px; padding-left:12px; border-left:4px solid var(--blue);
+}
+.bracket-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+.bracket-item {
+  display:flex; align-items:center; padding:13px 16px;
+  background:#f8fafc; border:1px solid var(--border);
+  border-radius:10px; gap:12px; transition:all 0.2s;
+}
+.bracket-item:hover { background:var(--blue-pale); border-color:var(--blue-light); }
+.bracket-item.final { border-color:#f0d9b5; background:var(--gold-light); }
+.bracket-rank {
+  width:32px; height:32px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+  font-size:0.82em; flex-shrink:0; background:#edf2f7; color:var(--text-light);
+}
+.bracket-rank.top { background:var(--blue); color:#fff; }
+.bracket-rank.gold { background:var(--gold); color:#fff; }
+.bracket-rank.green { background:#22c55e; color:#fff; }
+.bracket-body { flex:1; display:flex; align-items:center; gap:12px; }
+.bracket-team {
+  flex:1; text-align:center; font-weight:600; padding:5px 8px;
+  background:#fff; border:1px solid var(--border); border-radius:7px; font-size:0.88em;
+}
+.bracket-vs { color:var(--blue); font-weight:700; font-size:0.85em; flex-shrink:0; }
+.action-row { display:flex; gap:12px; justify-content:center; margin-top:20px; flex-wrap:wrap; }
+
+/* ======== SCHEDULE ======== */
+.schedule-intro {
+  background:var(--white); border-radius:var(--radius);
+  padding:24px 28px; box-shadow:var(--shadow); border:1px solid var(--border);
+  margin-bottom:24px;
+}
+.schedule-intro p { color:var(--text-light); font-size:0.9em; }
+.schedule-grid { display:flex; flex-direction:column; gap:20px; }
+.sch-round {
+  background:var(--white); border-radius:var(--radius);
+  box-shadow:var(--shadow); border:1px solid var(--border); overflow:hidden;
+}
+.sch-round-header {
+  padding:16px 24px;
+  background:linear-gradient(135deg,var(--blue-pale),var(--blue-light));
+  display:flex; align-items:center; justify-content:space-between;
+}
+.sch-round-header h3 { font-size:1.05em; font-weight:700; }
+.sch-round-header span { font-size:0.85em; color:var(--text-light); }
+.sch-table { width:100%; border-collapse:collapse; }
+.sch-table th {
+  padding:12px 18px; text-align:left; font-size:0.82em;
+  font-weight:600; color:var(--text-light);
+  background:#f8fafc; border-bottom:1px solid var(--border);
+}
+.sch-table td {
+  padding:12px 18px; font-size:0.9em; border-bottom:1px solid var(--border);
+}
+.sch-table tr:last-child td { border-bottom:none; }
+.sch-table tr:hover td { background:var(--blue-pale); }
+.sch-status {
+  display:inline-block; padding:2px 10px; border-radius:10px;
+  font-size:0.78em; font-weight:600;
+}
+.sch-status.upcoming { background:var(--blue-light); color:#0891b2; }
+.sch-status.live { background:#dcfce7; color:#166534; }
+
+/* ======== NEWS ======== */
+.news-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; }
+.news-card {
+  background:var(--white); border-radius:var(--radius);
+  box-shadow:var(--shadow); border:1px solid var(--border);
+  overflow:hidden; cursor:pointer; transition:all 0.25s;
+  display:flex; flex-direction:column;
+}
+.news-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.news-card-img {
+  height:180px; background:linear-gradient(135deg,var(--blue-pale),var(--blue-light));
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.5em; color:var(--blue); position:relative; overflow:hidden;
+}
+.news-card-img .icon { z-index:1; }
+.news-card-body { padding:20px; flex:1; display:flex; flex-direction:column; }
+.news-card-date { font-size:0.78em; color:var(--text-light); margin-bottom:6px; }
+.news-card-title {
+  font-size:1.05em; font-weight:700; margin-bottom:8px; line-height:1.4;
+}
+.news-card-excerpt {
+  font-size:0.88em; color:var(--text-light); line-height:1.7; flex:1;
+}
+.news-card-tag {
+  align-self:flex-start; margin-top:10px;
+  padding:2px 12px; background:var(--blue-light); color:#0891b2;
+  border-radius:10px; font-size:0.75em; font-weight:600;
+}
+
+/* News Modal */
+.news-modal {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.5); z-index:2000;
+  display:none; align-items:center; justify-content:center;
+  padding:20px;
+}
+.news-modal.active { display:flex; }
+.news-modal-content {
+  background:var(--white); border-radius:var(--radius);
+  max-width:700px; width:100%; max-height:85vh; overflow-y:auto;
+  padding:36px; position:relative; animation:modalIn 0.25s ease;
+}
+@keyframes modalIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.news-modal-close {
+  position:absolute; top:16px; right:20px;
+  font-size:1.6em; color:var(--text-light); cursor:pointer;
+  border:none; background:none; line-height:1;
+}
+.news-modal-close:hover { color:var(--text); }
+.news-modal-date { font-size:0.82em; color:var(--text-light); margin-bottom:10px; }
+.news-modal h2 { font-size:1.4em; font-weight:700; margin-bottom:16px; }
+.news-modal p { font-size:0.95em; color:var(--text-light); line-height:1.9; margin-bottom:12px; }
+
+/* ======== HISTORY ======== */
+.history-hero {
+  text-align:center; padding:30px;
+  background:linear-gradient(135deg,var(--gold-bg),var(--gold-light));
+  border-radius:var(--radius); margin-bottom:24px;
+  border:1px solid #f0d9b5;
+}
+.history-hero h2 { font-size:1.3em; font-weight:700; color:var(--gold); margin-bottom:4px; }
+.history-hero p { font-size:0.92em; color:var(--text-light); }
+
+.history-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-bottom:24px; }
+.history-card {
+  background:var(--white); border-radius:var(--radius);
+  padding:24px; box-shadow:var(--shadow); border:1px solid var(--border);
+}
+.history-card h3 {
+  font-size:1em; font-weight:700; margin-bottom:14px;
+  color:var(--text); display:flex; align-items:center; gap:8px;
+}
+.history-card h3 .dot { width:7px; height:7px; border-radius:50%; display:inline-block; }
+.history-podium {
+  display:flex; gap:20px; justify-content:center; align-items:flex-end;
+  padding:20px 0;
+}
+.podium-item { text-align:center; }
+.podium-rank {
+  width:48px; height:48px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:1.1em; margin:0 auto 8px;
+}
+.podium-rank.gold { background:#fbbf24; color:#fff; }
+.podium-rank.silver { background:#cbd5e1; color:#fff; }
+.podium-rank.bronze { background:#d97706; color:#fff; }
+.podium-name { font-weight:600; font-size:0.95em; }
+.podium-label { font-size:0.75em; color:var(--text-light); margin-top:2px; }
+
+.history-table-wrap { overflow-x:auto; }
+.history-table { width:100%; border-collapse:collapse; }
+.history-table th {
+  padding:10px 14px; text-align:left; font-size:0.82em;
+  font-weight:600; color:var(--text-light); background:#f8fafc;
+  border-bottom:2px solid var(--border);
+}
+.history-table td {
+  padding:10px 14px; font-size:0.9em; border-bottom:1px solid var(--border);
+}
+.history-table tr:hover td { background:var(--blue-pale); }
+
+.scorer-list { list-style:none; }
+.scorer-list li {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:8px 0; border-bottom:1px solid var(--border); font-size:0.9em;
+}
+.scorer-list li:last-child { border-bottom:none; }
+.scorer-name { font-weight:500; }
+.scorer-school { font-size:0.82em; color:var(--text-light); }
+.scorer-goals {
+  background:var(--blue-light); color:var(--blue-dark);
+  padding:2px 10px; border-radius:10px; font-weight:700; font-size:0.85em;
+}
+
+/* ======== STORIES ======== */
+.stories-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.story-card {
+  background:var(--white); border-radius:var(--radius);
+  box-shadow:var(--shadow); border:1px solid var(--border);
+  overflow:hidden; transition:all 0.25s; display:flex; flex-direction:column;
+}
+.story-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+.story-card-img {
+  height:200px; background:linear-gradient(135deg,var(--blue-pale),var(--blue-light));
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.story-card-img .icon {
+  font-size:3em; color:var(--blue); z-index:1;
+}
+.story-card-body { padding:22px; flex:1; display:flex; flex-direction:column; }
+.story-card-tag {
+  align-self:flex-start; margin-bottom:8px;
+  padding:2px 12px; background:var(--red-light); color:var(--red);
+  border-radius:10px; font-size:0.72em; font-weight:600;
+}
+.story-card-title { font-size:1.05em; font-weight:700; margin-bottom:8px; }
+.story-card-text { font-size:0.88em; color:var(--text-light); line-height:1.7; flex:1; }
+
+/* ======== FOOTER ======== */
+.footer {
+  margin-top:50px; padding:36px 24px;
+  background:var(--white); border-top:1px solid var(--border);
+  text-align:center;
+}
+.footer h3 { font-size:1em; font-weight:700; margin-bottom:6px; }
+.footer p { font-size:0.85em; color:var(--text-light); line-height:1.8; }
+.footer-divider {
+  width:60px; height:3px; background:var(--blue);
+  margin:14px auto; border-radius:4px;
+}
+
+/* ======== OVERLAY / TOAST ======== */
+.overlay {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(255,255,255,0.92); display:none;
+  align-items:center; justify-content:center;
+  z-index:1000; flex-direction:column;
+}
+.overlay.active { display:flex; }
+.overlay-ball {
+  width:100px; height:100px;
+  background:linear-gradient(135deg,var(--blue) 0%,#7ce3ff 100%);
+  border-radius:50%; animation:bounce 0.5s ease-in-out infinite alternate;
+  box-shadow:0 8px 30px rgba(80,216,254,0.4);
+}
+@keyframes bounce { from { transform:translateY(0); } to { transform:translateY(-20px); } }
+.overlay-text { margin-top:28px; font-size:1.15em; font-weight:600; color:var(--text-light); letter-spacing:1px; }
+.toast {
+  position:fixed; top:24px; right:24px;
+  padding:14px 24px; background:#fff; border-radius:12px;
+  border:1px solid var(--blue-light); box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  font-size:0.92em; font-weight:500; color:var(--text);
+  transform:translateX(420px); transition:transform 0.3s;
+  z-index:1001;
+}
+.toast.show { transform:translateX(0); }
+.toast.error { border-color:#fecaca; background:#fef2f2; color:var(--red); }
+
+/* ======== RESPONSIVE ======== */
+@media(max-width:768px) {
+  .container { padding:0 12px; }
+  .nav-inner { padding:0 12px; }
+  .nav-hamburger { display:block; }
+  .nav-links {
+    position:fixed; top:var(--nav-h); left:0; width:100%;
+    background:var(--white); border-bottom:1px solid var(--border);
+    flex-direction:column; padding:8px 12px; gap:2px;
+    display:none; box-shadow:var(--shadow-lg);
+  }
+  .nav-links.open { display:flex; }
+  .nav-links a { padding:12px 14px; }
+  .hero { padding:30px 12px 28px; }
+  .hero-logo { height:72px; }
+  .hero h1 { font-size:1.6em; }
+  .hero-stats { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .hero-stat { padding:12px 8px; }
+  .hero-stat-num { font-size:1.4em; }
+  .news-preview-grid { grid-template-columns:1fr; }
+  .history-grid { grid-template-columns:1fr; }
+  .stories-grid { grid-template-columns:1fr; }
+  .news-grid { grid-template-columns:1fr; }
+  .section-title { font-size:1.3em; }
+  .panel { padding:20px 16px; border-radius:12px; }
+  .format-bar { border-radius:8px; }
+  .format-step { padding:10px 8px; font-size:0.8em; }
+  .format-step .step-num { width:24px; height:24px; line-height:24px; font-size:0.75em; }
+  .stats-row { grid-template-columns:repeat(3,1fr); gap:6px; }
+  .stat-card { padding:10px 6px; }
+  .stat-num { font-size:1.3em; }
+  .teams-grid { grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); }
+  .match-row { padding:10px 12px; gap:8px; }
+  .match-idx { width:24px; height:24px; font-size:0.75em; }
+  .match-body { gap:10px; }
+  .match-team { font-size:0.85em; padding:4px 8px; }
+  .bracket-grid { grid-template-columns:1fr; }
+  .draw-btn-large { padding:14px 36px; font-size:1em; }
+  .action-row { flex-direction:column; }
+  .action-row .btn { justify-content:center; }
+  .news-modal-content { padding:24px 20px; margin:12px; }
+}
+@media(max-width:480px) {
+  .hero h1 { font-size:1.35em; }
+  .hero-stats { grid-template-columns:repeat(2,1fr); }
+  .teams-grid { grid-template-columns:1fr 1fr; }
+  .match-body { flex-direction:column; gap:4px; }
+  .match-vs { font-size:0.78em; }
+  .history-podium { flex-direction:column; align-items:center; gap:12px; }
+  .nav-logo span { font-size:0.9em; }
+  .news-card-img { height:140px; }
+  .story-card-img { height:160px; }
+}
+
+/* ======== PRINT ======== */
+@media print {
+  body { background:#fff; }
+  .nav, .btn, .draw-center, .action-row, .overlay, .toast,
+  .teams-toggle, .format-bar, .nav-hamburger, .news-modal,
+  .news-card-tag { display:none !important; }
+  .panel { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; }
+  .teams-grid { max-height:none !important; }
+  .match-row, .bracket-item { break-inside:avoid; }
+  .page { display:block !important; }
+  .hero { background:none; border:1px solid #ddd; }
+  .news-card { break-inside:avoid; }
+  .story-card { break-inside:avoid; }
+  .history-card { break-inside:avoid; }
+  .sch-round { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======== NAV ======== -->
+<nav class="nav" id="topNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="switchPage('home')">
+      <img src="logo_small.png" alt="锦兰杯" onerror="this.style.display='none'">
+      <span>锦兰杯</span>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="active" data-page="home" onclick="switchPage('home')">首页</a></li>
+      <li><a data-page="draw" onclick="switchPage('draw')">抽签系统</a></li>
+      <li><a data-page="schedule" onclick="switchPage('schedule')">赛程安排</a></li>
+      <li><a data-page="rules" onclick="switchPage('rules')">赛制规则</a></li>
+      <li><a data-page="register" onclick="switchPage('register')">报名参赛</a></li>
+      <li><a data-page="news" onclick="switchPage('news')">赛事新闻</a></li>
+      <li><a data-page="history" onclick="switchPage('history')">历史战绩</a></li>
+      <li><a data-page="stories" onclick="switchPage('stories')">赛事故事</a></li>
+      <li><a data-page="schools" onclick="switchPage('schools')">学校巡礼</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======== HOME ======== -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <img class="hero-logo" src="logo_small.png" alt="锦兰杯" onerror="this.style.display='none'">
+    <h1><span class="hl-blue">2026</span> 锦兰杯 <span class="hl-red">高中足球邀请赛</span></h1>
+    <p class="hero-tagline">武汉 · 青春 · 足球梦</p>
+    <p class="slogan" style="color:var(--gold); font-size:1.1em; font-weight:600; letter-spacing:3px; margin-top:8px;">繁花似锦 · 玉立如兰</p>
+    <span class="hero-badge">2026年6月 · 武汉</span>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">16</div><div class="hero-stat-label">参赛队伍</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label">独立学校</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">联赛轮次</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">8</div><div class="hero-stat-label">淘汰赛名额</div></div>
+    </div>
+  </div>
+  <div class="container home-content">
+    <!-- About -->
+    <div class="about-card">
+      <h2><span class="dot"></span>关于锦兰杯</h2>
+      <p>锦兰杯高中足球邀请赛（武汉）由陈勇旭于2024年创办，是一项面向武汉市及周边地区高中学校的年度足球赛事，<strong>每年高考结束后盛夏开赛</strong>。赛事旨在为应届高考毕业生提供步入大学前最令人难忘的绿茵舞台。自首届赛事以来，已累计为来自十数所武汉高中的上百位足球爱好者搭建了竞技交流平台，累计比赛场次接近百场。2026年第三届赛事由<strong>华中科技大学新闻与信息传播学院学子与华科足协现役裁判员</strong>组建组委会统筹运营，16支球队将争夺新赛季冠军荣耀。</p>
+    </div>
+    <!-- News Preview -->
+    <div class="news-preview">
+      <h2><span class="dot"></span>最新动态</h2>
+      <div class="news-preview-grid" id="homeNewsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== DRAW ======== -->
+<section class="page" id="page-draw" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">抽签系统</h1>
+    <p class="section-subtitle">公平公正 · 同校回避 · 三步赛制</p>
+
+    <!-- Format Bar -->
+    <div class="format-bar">
+      <div class="format-step active" id="fmt1"><span class="step-num">1</span>联赛阶段</div>
+      <div class="format-step" id="fmt2"><span class="step-num">2</span>晋级附加赛</div>
+      <div class="format-step" id="fmt3"><span class="step-num">3</span>淘汰赛</div>
+    </div>
+
+    <!-- League Panel -->
+    <div class="panel" id="leaguePanel">
+      <h2><span class="icon-dot"></span>联赛阶段</h2>
+      <p class="subtitle">16支队伍 · 3轮比赛 · 同校回避 · 公平对阵</p>
+      <div class="teams-section">
+        <div class="teams-header" onclick="toggleTeams()">
+          <h3>参赛球队 <span class="badge">16队</span></h3>
+          <span class="teams-toggle" id="teamsToggle">▾</span>
+        </div>
+        <div class="teams-grid expanded" id="teamsGrid"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num">16</div><div class="stat-label">参赛队伍</div></div>
+        <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">独立学校</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">回避配对</div></div>
+      </div>
+      <div class="avoid-note">
+        <span class="icon">&#8505;</span>
+        同校回避：十一中&#8596;十一中B队 &middot; 新一阳逻&#8596;新一邾城 &middot; 武汉英中&#8596;武汉英中联队
+      </div>
+      <div class="draw-center">
+        <button class="draw-btn-large" id="leagueDrawBtn" onclick="startLeagueDraw()">抽取联赛赛程</button>
+      </div>
+      <div id="leagueResults" style="display:none; margin-top:24px;"></div>
+      <div class="action-row" id="leagueActions" style="display:none;">
+        <button class="btn btn-primary" onclick="exportLeague()">复制赛程</button>
+        <button class="btn btn-outline" onclick="window.print()">打印</button>
+        <button class="btn btn-ghost" onclick="resetAll()">重新抽签</button>
+      </div>
+    </div>
+
+    <!-- Playoff Panel -->
+    <div class="panel" id="playoffPanel">
+      <h2><span class="icon-dot"></span>晋级附加赛 &amp; 淘汰赛</h2>
+      <p class="subtitle">联赛排名决定后续全部对阵</p>
+      <div class="promotion-box">
+        <h4>晋级规则</h4>
+        <div class="promotion-list">
+          <div class="promotion-item"><span class="promo-tag green">直接晋级</span> 联赛第1&#8211;4名 &#8594; 直接进入8强淘汰赛</div>
+          <div class="promotion-item"><span class="promo-tag orange">附加赛</span> 联赛第5&#8211;12名 &#8594; 晋级附加赛（5v12 / 6v11 / 7v10 / 8v9）</div>
+          <div class="promotion-item"><span class="promo-tag green">胜者晋级</span> 附加赛4名胜者 &#8594; 进入8强淘汰赛</div>
+        </div>
+      </div>
+      <div id="playoffBracket">
+        <p style="color:var(--text-light); text-align:center; padding:30px; font-size:0.9em;">请先完成联赛阶段抽签</p>
+      </div>
+      <div id="knockoutBracket" style="margin-top:24px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SCHEDULE ======== -->
+<section class="page" id="page-schedule" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">赛程安排</h1>
+    <p class="section-subtitle">2026年6月 · 武汉各校足球场</p>
+    <div class="schedule-intro">
+      <p>本届赛事设<strong>3轮联赛</strong>及后续附加赛、淘汰赛，预计6月中旬持续至月末。具体比赛时间及场地将在抽签后最终确定。完成抽签后，实际赛程将自动同步显示在此处。</p>
+    </div>
+    <div class="schedule-grid" id="scheduleGrid"></div>
+  </div>
+</section>
+
+<!-- ======== RULES ======== -->
+<section class="page" id="page-rules" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">赛制规则</h1>
+    <p class="section-subtitle">2026锦兰杯竞赛规程</p>
+
+    <div class="panel">
+      <h2><span class="icon-dot"></span>赛制总览</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px;">
+        <div style="padding:16px; background:var(--blue-pale); border-radius:12px;">
+          <div style="font-weight:700; color:var(--blue); margin-bottom:6px;">第一阶段 &middot; 联赛</div>
+          <p style="font-size:0.88em;">16队各抽3位不同对手进行单循环联赛。根据总积分榜排名：前4直接晋级八强淘汰赛，第5–12名进入晋级附加赛。</p>
+        </div>
+        <div style="padding:16px; background:var(--gold-light); border-radius:12px;">
+          <div style="font-weight:700; color:var(--gold); margin-bottom:6px;">第二阶段 &middot; 晋级附加赛</div>
+          <p style="font-size:0.88em;">联赛第5–12名按首尾配对（5v12 / 6v11 / 7v10 / 8v9），单场决胜。4名胜者晋级八强淘汰赛。</p>
+        </div>
+        <div style="padding:16px; background:var(--red-light); border-radius:12px;">
+          <div style="font-weight:700; color:var(--red); margin-bottom:6px;">第三阶段 &middot; 淘汰赛</div>
+          <p style="font-size:0.88em;">联赛前4 + 附加赛4名胜者组成8强。四分之一决赛按排名固定对阵（1st vs 8v9胜者 以此类推）。半决赛&rarr;决赛，均单场决胜。</p>
+        </div>
+        <div style="padding:16px; background:#f0fdf4; border-radius:12px;">
+          <div style="font-weight:700; color:#166534; margin-bottom:6px;">同校回避</div>
+          <p style="font-size:0.88em;">联赛抽签阶段，来自同一学校的队伍（如十一中A/B队）自动回避，确保公平竞技。</p>
+        </div>
+        <div style="padding:16px; background:#f8fafc; border-radius:12px;">
+          <div style="font-weight:700; color:var(--text); margin-bottom:6px;">排位赛</div>
+          <p style="font-size:0.88em;"><strong>5–8名排位赛</strong>：四分之一决赛4支负队参加，决出第5至第8名。<br><strong>9–12名排位赛</strong>：晋级附加赛4支负队参加，决出第9至第12名。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="icon-dot"></span>奖金机制</h2>
+      <p class="subtitle">2026锦兰杯首设激励奖金</p>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>奖项</th><th>类别</th><th>金额</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2"><strong>团队奖</strong></td><td>冠亚军团队</td><td>1,200 元</td></tr>
+            <tr><td>季殿军团队</td><td>600 元</td></tr>
+            <tr><td rowspan="3"><strong>个人奖</strong></td><td>金球奖 / 金靴奖 / 金手套</td><td>各 200 元</td></tr>
+            <tr><td>各阶段 MVP</td><td>50 元</td></tr>
+            <tr><td>各阶段最佳门将</td><td>50 元</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82em; color:var(--text-light); margin-top:8px;">具体要求详见赛前发布的正式章程</p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="icon-dot"></span>保证金制度</h2>
+      <p class="subtitle">每队开赛前缴纳 400 元保证金（赛后无违规全额退还）</p>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>违规类型</th><th>扣除金额</th></tr></thead>
+          <tbody>
+            <tr><td>黄牌</td><td>50 元/张</td></tr>
+            <tr><td>红牌</td><td>100 元/张</td></tr>
+            <tr><td>场下暴力事件</td><td>200 元</td></tr>
+            <tr><td>激烈网络言语攻击</td><td>200 元</td></tr>
+            <tr><td>未经协商私自弃赛</td><td><strong>保证金全部没收</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82em; color:var(--text-light); margin-top:8px;">保证金制度参考华科足协新生杯、华工杯经验，旨在推动比赛双方专注比赛、调和冲突</p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="icon-dot"></span>比赛场地</h2>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>阶段</th><th>场地</th></tr></thead>
+          <tbody>
+            <tr><td>联赛阶段</td><td>武汉体育中心足球公园</td></tr>
+            <tr><td>淘汰赛阶段</td><td>华中科技大学校园操场</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82em; color:var(--text-light); margin-top:8px;">往届场地回顾：2024年决赛/季军赛于塔子湖体育中心，其余比赛于墨水湖足球公园；2025年全程于武汉体育中心足球公园</p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="icon-dot"></span>赛制演变</h2>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>届次</th><th>参赛</th><th>赛制</th></tr></thead>
+          <tbody>
+            <tr><td>2024</td><td>12队 · 3组×4队</td><td>小组赛 → 晋级附加赛（三组第三争2席）→ 淘汰赛 → 5–8名 &amp; 9–12名排位赛（各新小组赛）</td></tr>
+            <tr><td>2025</td><td>12队</td><td>欧冠式联赛（3轮随机配对）→ 晋级附加赛（5v12 / 6v11 / 7v10 / 8v9）→ 淘汰赛 → 5–8名排位赛（¼决赛负者）</td></tr>
+            <tr><td><strong>2026</strong></td><td><strong>16队</strong></td><td><strong>联赛（3轮随机配对·同校回避）→ 晋级附加赛 → 淘汰赛（固定对阵）→ 5–8名排位赛（¼决赛负者）+ 9–12名排位赛（附加赛负者）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== REGISTER ======== -->
+<section class="page" id="page-register" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">报名参赛</h1>
+    <p class="section-subtitle">2026锦兰杯 · 各队由队长统一报名</p>
+    <div style="max-width:640px; margin:20px auto;">
+      <div style="background:var(--white); border-radius:16px; padding:28px; box-shadow:var(--shadow); border:1px solid var(--border);">
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">球队名称 *</label>
+          <input class="reg-input" id="r_name" placeholder="例：华师一附中足球队">
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">所属学校 *</label>
+          <input class="reg-input" id="r_school" placeholder="例：华师一附中">
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">队长姓名 *</label>
+          <input class="reg-input" id="r_captain" placeholder="姓名">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+          <div>
+            <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">联系电话 *</label>
+            <input class="reg-input" id="r_phone" placeholder="手机号">
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">微信</label>
+            <input class="reg-input" id="r_wechat" placeholder="微信号">
+          </div>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">队员人数</label>
+          <input class="reg-input" id="r_count" type="number" placeholder="例：14" min="5" max="30">
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">队员名单（可选）</label>
+          <textarea class="reg-input" id="r_players" rows="3" placeholder="球员姓名，一行一个"></textarea>
+        </div>
+        <div style="margin-bottom:24px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.95em;">备注（可选）</label>
+          <textarea class="reg-input" id="r_note" rows="2" placeholder="任何想告诉主办方的话"></textarea>
+        </div>
+        <button class="btn-submit" id="regBtn" onclick="submitRegister()">填写后复制发送</button>
+        <div id="regResult" style="margin-top:16px; text-align:center; font-weight:500;"></div>
+      </div>
+      <div style="margin-top:20px; padding:20px; background:var(--gold-light); border-radius:14px; border:1px solid #f0d9b5; font-size:0.9em; color:var(--gold);">
+        <strong>📋 报名须知</strong>
+        <p style="margin-top:6px; color:var(--text-light);">提交报名后请等待主办方确认。确认后需缴纳保证金400元（赛后退还）。如有疑问请联系主办方。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reg-input {
+  width:100%; padding:12px 14px; border:2px solid var(--border); border-radius:10px;
+  font-size:0.95em; font-family:inherit; transition:border-color 0.2s;
+  background:var(--white); color:var(--text);
+}
+.reg-input:focus { outline:none; border-color:var(--blue); }
+textarea.reg-input { resize:vertical; }
+.btn-submit {
+  width:100%; padding:14px; background:var(--blue); color:#fff; border:none;
+  border-radius:12px; font-size:1em; font-weight:700; cursor:pointer;
+  transition:all 0.25s;
+}
+.btn-submit:hover { background:#3cc8ee; transform:translateY(-1px); }
+.btn-submit:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+</style>
+
+<!-- ======== NEWS ======== -->
+<section class="page" id="page-news" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">赛事新闻</h1>
+    <p class="section-subtitle">关注锦兰杯最新动态</p>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+  <!-- News Modal -->
+  <div class="news-modal" id="newsModal">
+    <div class="news-modal-content">
+      <button class="news-modal-close" onclick="closeNewsModal()">&times;</button>
+      <div class="news-modal-date" id="newsModalDate"></div>
+      <h2 id="newsModalTitle"></h2>
+      <div id="newsModalBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== HISTORY ======== -->
+<section class="page" id="page-history" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">历史战绩</h1>
+    <p class="section-subtitle">回顾锦兰杯的荣耀时刻</p>
+
+    <div class="history-hero">
+      <h2>三载锦兰，一路荣光</h2>
+      <p>自2024年首届赛事以来，锦兰杯已成功举办两届，每年高考后盛夏开赛</p>
+    </div>
+
+    <div class="history-grid">
+      <div class="history-card">
+        <h3><span class="dot" style="background:var(--blue);"></span>历届冠军榜</h3>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead><tr><th>届次</th><th>年份</th><th>冠军</th><th>亚军</th><th>季军</th></tr></thead>
+            <tbody>
+              <tr><td>第一届</td><td>2024</td><td><strong>华师一附中</strong></td><td>武汉英中</td><td>外国语学校 / 武钢三中</td></tr>
+              <tr><td>第二届</td><td>2025</td><td><strong>武汉英中</strong></td><td>武钢三中</td><td>华师一附中</td></tr>
+              <tr><td>第三届</td><td>2026</td><td style="color:var(--text-light);">&#8212;即将角逐&#8212;</td><td>&#8212;</td><td>&#8212;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="history-card">
+        <h3><span class="dot" style="background:var(--gold);"></span>2025赛季回顾</h3>
+        <div class="history-podium">
+          <div class="podium-item">
+            <div class="podium-rank silver">2</div>
+            <div class="podium-name">武钢三中</div>
+            <div class="podium-label">亚军</div>
+          </div>
+          <div class="podium-item">
+            <div class="podium-rank gold">1</div>
+            <div class="podium-name">武汉英中</div>
+            <div class="podium-label">冠军</div>
+          </div>
+          <div class="podium-item">
+            <div class="podium-rank bronze">3</div>
+            <div class="podium-name">华师一附中</div>
+            <div class="podium-label">季军</div>
+          </div>
+        </div>
+        <p style="text-align:center; font-size:0.88em; color:var(--text-light); margin-top:4px;">第四名：吴家山中学 &middot; 八强：外国语学校、十一中、常青一中、新洲一中</p>
+      </div>
+
+      <div class="history-card">
+        <h3><span class="dot" style="background:var(--red);"></span>射手榜（2025赛季）</h3>
+        <ol class="scorer-list">
+          <li><span class="scorer-name">叶鹏</span> <span class="scorer-school">华师一附中</span> <span class="scorer-goals">4球</span></li>
+          <li><span class="scorer-name">张旻</span> <span class="scorer-school">华师一附中</span> <span class="scorer-goals">2球</span></li>
+          <li><span class="scorer-name">肖璇宇</span> <span class="scorer-school">武钢三中</span> <span class="scorer-goals">2球</span></li>
+          <li><span class="scorer-name">江奕乐</span> <span class="scorer-school">武汉英中</span> <span class="scorer-goals">2球</span></li>
+          <li><span class="scorer-name">王冠铧 / 刘书槐</span> <span class="scorer-school">外国语学校</span> <span class="scorer-goals">1球</span></li>
+          <li style="color:var(--text-light); font-size:0.85em;">…另有 17 名球员各入 1 球</li>
+        </ol>
+      </div>
+
+      <div class="history-card">
+        <h3><span class="dot" style="background:var(--blue-dark);"></span>2025赛季数据</h3>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:center;">
+          <div><div style="font-size:1.6em; font-weight:700; color:var(--blue);">12</div><div style="font-size:0.82em; color:var(--text-light);">参赛队伍</div></div>
+          <div><div style="font-size:1.6em; font-weight:700; color:var(--blue);">29</div><div style="font-size:0.82em; color:var(--text-light);">总场次</div></div>
+          <div><div style="font-size:1.6em; font-weight:700; color:var(--blue);">35</div><div style="font-size:0.82em; color:var(--text-light);">总进球</div></div>
+          <div><div style="font-size:1.6em; font-weight:700; color:var(--blue);">1.21</div><div style="font-size:0.82em; color:var(--text-light);">场均进球</div></div>
+          <div><div style="font-size:1.6em; font-weight:700; color:var(--blue);">5</div><div style="font-size:0.82em; color:var(--text-light);">点球大战</div></div>
+          <div><div style="font-size:1.6em; font-weight:700; color:var(--blue);">1</div><div style="font-size:0.82em; color:var(--text-light);">弃赛</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2025 联赛积分榜 -->
+    <div class="panel">
+      <h2 style="font-size:1.15em;"><span class="icon-dot"></span>2025赛季 联赛积分榜</h2>
+      <p class="subtitle">3轮联赛，每队各赛3场</p>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜</th><th>积分</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>华师一附中</strong></td><td>3</td><td>2</td><td>1</td><td>0</td><td>3</td><td>0</td><td>+3</td><td><strong>7</strong></td></tr>
+            <tr><td>2</td><td><strong>外国语学校</strong></td><td>3</td><td>2</td><td>1</td><td>0</td><td>3</td><td>0</td><td>+3</td><td><strong>7</strong></td></tr>
+            <tr><td>3</td><td><strong>武钢三中</strong></td><td>3</td><td>2</td><td>1</td><td>0</td><td>2</td><td>0</td><td>+2</td><td><strong>7</strong></td></tr>
+            <tr style="border-top:2px solid var(--blue-light);"><td>4</td><td><strong>武汉英中</strong></td><td>3</td><td>1</td><td>2</td><td>0</td><td>2</td><td>1</td><td>+1</td><td><strong>5</strong></td></tr>
+            <tr><td>5</td><td>十四中</td><td>3</td><td>1</td><td>2</td><td>0</td><td>1</td><td>0</td><td>+1</td><td>5</td></tr>
+            <tr><td>6</td><td>光谷未来</td><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>4</td></tr>
+            <tr><td>7</td><td>十一中</td><td>3</td><td>1</td><td>1</td><td>1</td><td>2</td><td>3</td><td>&minus;1</td><td>4</td></tr>
+            <tr><td>8</td><td>省实验</td><td>3</td><td>0</td><td>2</td><td>1</td><td>3</td><td>4</td><td>&minus;1</td><td>2</td></tr>
+            <tr><td>9</td><td>新洲一中</td><td>3</td><td>0</td><td>2</td><td>1</td><td>1</td><td>2</td><td>&minus;1</td><td>2</td></tr>
+            <tr><td>10</td><td>十一中B队</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>3</td><td>&minus;2</td><td>1</td></tr>
+            <tr><td>11</td><td>吴家山中学</td><td>3</td><td>0</td><td>1</td><td>2</td><td>0</td><td>2</td><td>&minus;2</td><td>1</td></tr>
+            <tr><td>12</td><td>常青一中</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>4</td><td>&minus;3</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--text-light); font-size:0.82em; margin-top:8px;">联赛前4名直接晋级八强淘汰赛，第5–12名进入晋级附加赛</p>
+    </div>
+
+    <!-- 2025 联赛详细赛果 -->
+    <div class="panel">
+      <h2 style="font-size:1.15em;"><span class="icon-dot"></span>2025赛季 联赛赛果</h2>
+      <p class="subtitle">三轮联赛，每轮6场</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+        <div>
+          <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">第一轮</div>
+          <div style="font-size:0.9em; display:flex; flex-direction:column; gap:4px;">
+            <div>吴家山中学 0:0 武钢三中</div>
+            <div>光谷未来 1:0 常青一中</div>
+            <div>十一中 2:1 省实验</div>
+            <div>华师一附中 0:0 新洲一中</div>
+            <div>外国语学校 0:0 武汉英中</div>
+            <div>十一中B队 0:0 十四中</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">第二轮</div>
+          <div style="font-size:0.9em; display:flex; flex-direction:column; gap:4px;">
+            <div>武钢三中 1:0 光谷未来</div>
+            <div>武汉英中 2:1 十一中B队</div>
+            <div>常青一中 1:1 省实验</div>
+            <div>外国语学校 1:0 新洲一中</div>
+            <div>华师一附中 2:0 十一中</div>
+            <div>十四中 1:0 吴家山中学</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">第三轮</div>
+          <div style="font-size:0.9em; display:flex; flex-direction:column; gap:4px;">
+            <div>武汉英中 0:0 光谷未来</div>
+            <div>武钢三中 1:0 十一中B队</div>
+            <div>十四中 0:0 十一中</div>
+            <div>外国语学校 2:0 常青一中</div>
+            <div>华师一附中 1:0 吴家山中学</div>
+            <div>新洲一中 1:1 省实验</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2025 附加赛 -->
+    <div class="panel">
+      <h2 style="font-size:1.15em;"><span class="icon-dot"></span>2025赛季 晋级附加赛</h2>
+      <p class="subtitle">联赛第5–12名争夺最后4张八强入场券</p>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>#</th><th>对阵（按排名配对）</th><th>结果</th><th>胜者</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>常青一中（12） vs 十四中（5）</td><td>1:1（点球4:3）</td><td>常青一中</td></tr>
+            <tr><td>2</td><td>新洲一中（9） vs 省实验（8）</td><td>省实验弃赛</td><td>新洲一中</td></tr>
+            <tr><td>3</td><td>十一中（7） vs 十一中B队（10）</td><td>3:1</td><td>十一中</td></tr>
+            <tr><td>4</td><td>吴家山中学（11） vs 光谷未来（6）</td><td>0:0（点球4:3）</td><td>吴家山中学</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2025 淘汰赛 -->
+    <div class="panel">
+      <h2 style="font-size:1.15em;"><span class="icon-dot"></span>2025赛季 淘汰赛阶段</h2>
+      <p class="subtitle">武汉英中连过三关，决赛点胜武钢三中加冕</p>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>阶段</th><th>对阵</th><th>比分</th><th>胜者</th></tr></thead>
+          <tbody>
+            <tr><td>¼决赛</td><td>华师一附中（1） vs 新洲一中</td><td>2:0</td><td>华师一附中</td></tr>
+            <tr><td>¼决赛</td><td>吴家山中学 vs 外国语学校（2）</td><td>1:0</td><td>吴家山中学</td></tr>
+            <tr><td>¼决赛</td><td>武汉英中（4） vs 常青一中</td><td>1:0</td><td>武汉英中</td></tr>
+            <tr><td>¼决赛</td><td>武钢三中（3） vs 十一中</td><td>1:1（点球5:3）</td><td>武钢三中</td></tr>
+            <tr><td>半决赛</td><td>武钢三中 vs 华师一附中</td><td>1:0</td><td>武钢三中</td></tr>
+            <tr><td>半决赛</td><td>武汉英中 vs 吴家山中学</td><td>1:1（点球5:4）</td><td>武汉英中</td></tr>
+            <tr style="background:var(--gold-light);"><td>季军赛</td><td>华师一附中 vs 吴家山中学</td><td>4:0</td><td>华师一附中</td></tr>
+            <tr style="background:var(--gold-light);"><td><strong>决赛</strong></td><td><strong>武汉英中 vs 武钢三中</strong></td><td><strong>0:0（点球3:1）</strong></td><td><strong>🏆 武汉英中</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2025 最终排名 -->
+    <div class="panel">
+      <h2 style="font-size:1.15em;"><span class="icon-dot"></span>2025赛季 最终排名</h2>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead><tr><th>排名</th><th>球队</th><th>联赛战绩</th><th>淘汰赛</th></tr></thead>
+          <tbody>
+            <tr style="background:var(--gold-light);"><td>🥇</td><td><strong>武汉英中</strong></td><td>第4（1胜2平 5分）</td><td>决赛点球3:1夺冠</td></tr>
+            <tr style="background:#f8fafc;"><td>🥈</td><td><strong>武钢三中</strong></td><td>第3（2胜1平 7分）</td><td>决赛点球失利</td></tr>
+            <tr style="background:#f8fafc;"><td>🥉</td><td><strong>华师一附中</strong></td><td>第1（2胜1平 7分）</td><td>季军赛4:0胜</td></tr>
+            <tr><td>4</td><td>吴家山中学</td><td>第11（1分）</td><td>殿军</td></tr>
+            <tr><td>5</td><td>十一中</td><td>第7（4分）</td><td>&frac14;决赛点球负 · 排位赛第5</td></tr>
+            <tr><td>6</td><td>新洲一中</td><td>第9（2分）</td><td>&frac14;决赛负 · 排位赛第6</td></tr>
+            <tr><td>7</td><td>外国语学校</td><td>第2（2胜1平 7分）</td><td>&frac14;决赛负 · 排位赛第7</td></tr>
+            <tr><td>8</td><td>常青一中</td><td>第12（1分）</td><td>&frac14;决赛负 · 排位赛第8</td></tr>
+            <tr><td>9</td><td>十四中</td><td>第5（5分）</td><td>附加赛爆冷出局</td></tr>
+            <tr><td>10</td><td>光谷未来</td><td>第6（4分）</td><td>附加赛点球负</td></tr>
+            <tr><td>11</td><td>十一中B队</td><td>第10（1分）</td><td>附加赛负</td></tr>
+            <tr><td>12</td><td>省实验</td><td>第8（2分）</td><td>附加赛弃赛</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2025 超级杯 -->
+    <div class="panel" style="background:linear-gradient(135deg,var(--gold-light),#fff8f0);">
+      <h2 style="font-size:1.15em;"><span class="icon-dot" style="background:var(--gold);"></span>2025超级杯</h2>
+      <p class="subtitle">赛制为当届冠军对战往届冠军 · 因仅有一届往届冠军，对阵：2025冠军 vs 2024冠军</p>
+      <div style="display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; padding:16px;">
+        <div style="text-align:center;">
+          <div style="font-weight:700; font-size:1.2em;">🏆 武汉英中</div>
+          <div style="color:var(--text-light); font-size:0.85em;">2024亚军 · 2025冠军</div>
+        </div>
+        <div style="text-align:center; padding:20px; background:var(--white); border-radius:16px; border:2px solid var(--gold-light);">
+          <div style="font-weight:700; color:var(--gold); font-size:1.4em;">超级杯</div>
+          <div style="font-size:0.85em; color:var(--text-light);">武汉英中 胜 华师一附中</div>
+        </div>
+        <div style="text-align:center; opacity:0.8;">
+          <div style="font-weight:700; font-size:1.1em;">🥈 华师一附中</div>
+          <div style="color:var(--text-light); font-size:0.85em;">2024冠军 · 2025季军</div>
+        </div>
+      </div>
+      <p style="text-align:center; font-size:0.82em; color:var(--text-light);">武汉英中同年包揽正赛冠军与超级杯冠军，达成<strong>双冠王</strong>伟业</p>
+    </div>
+
+    <!-- 2024 完整排名 -->
+    <div class="panel">
+      <h2 style="font-size:1.15em;"><span class="icon-dot"></span>2024赛季（首届）</h2>
+      <p class="subtitle" style="margin-bottom:16px;">12队分3组 · 小组前二晋级 · 小组第三踢附加赛 · 小组第四出局</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+        <div>
+          <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">📐 赛制说明</div>
+          <div style="font-size:0.88em; color:var(--text-light); line-height:1.8;">
+            <p>12支球队分为<strong>3个小组</strong>，每组4队。小组前两名直接晋级八强淘汰赛；三个小组第三进行<strong>晋级附加赛</strong>（单循环小组赛，前两名出线）；三个小组第四直接出局。</p>
+            <p style="margin-top:6px;">四分之一决赛落败的4支球队进入<strong>5–8名排位赛</strong>，以新小组赛形式进行，按积分决出最终5–8名座次。9–12名以相同方式排定。</p>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--gold); margin-bottom:8px;">🏆 最终排名</div>
+          <div style="font-size:0.9em; display:flex; flex-direction:column; gap:3px;">
+            <div>🥇 <strong>华师一附中</strong></div>
+            <div>🥈 <strong>武汉英中</strong></div>
+            <div>🥉 <strong>武钢三中 / 外国语学校</strong>（并列）</div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border);">
+              <div>5. 十一中 &nbsp; 6. 省实验 &nbsp; 7. 武汉一中 &nbsp; 8. 光谷未来</div>
+              <div>9. 新洲一中 &nbsp; 10. 英中B队 &nbsp; 11. 常青一中 &nbsp; 12. 十二中</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--blue); margin-bottom:8px;">📋 赛事背景</div>
+          <div style="font-size:0.88em; color:var(--text-light); line-height:1.8;">
+            <p>决赛/季军赛于<strong>塔子湖体育中心</strong>进行，其余比赛在<strong>墨水湖足球公园</strong>举行。</p>
+            <p style="margin-top:4px;">季军赛因场地限制被迫中断，组委会决定武钢三中与外国语学校共享季军成绩。</p>
+            <p style="margin-top:4px;">首届即配备记者采访、纪录片制作、比赛录像、开场曲等完整服务体系。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STORIES ======== -->
+<section class="page" id="page-stories" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">赛事故事</h1>
+    <p class="section-subtitle">绿茵场上的青春记忆</p>
+    <div class="stories-grid" id="storiesGrid"></div>
+  </div>
+</section>
+
+<!-- ======== SCHOOLS ======== -->
+<section class="page" id="page-schools" style="padding:28px 0;">
+  <div class="container">
+    <h1 class="section-title">参赛学校巡礼</h1>
+    <p class="section-subtitle">每支球队都有属于自己的故事</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;">
+      <!-- 华师一附中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🏆</span> 华师一附中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024冠军 · 2025季军 · 2025超级杯亚军</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">锦兰杯初创元老球队，赛事正赛历史不败场次纪录保持者（<strong>11场</strong>，该纪录由武钢三中于2025年半决赛终结）。以严密的组织力与惊人的凝聚力见长，是赛场上熠熠生辉的传统豪门。</p>
+      </div>
+      <!-- 武钢三中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">⚔️</span> 武钢三中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024季军 · 2025亚军</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">初创元老球队，"网红球队"，擅长赛场与舆论场双线作战。2024半决赛雨中大战武汉英中引爆最大舆论风波，其后达成和解并于次年决赛会师。2025半决赛1:0终结华师一附中11场不败金身。</p>
+      </div>
+      <!-- 武汉英中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">👑</span> 武汉英中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024亚军 · 2025冠军 · 2025超级杯冠军</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">连续两届闯入决赛，2025年决赛点球3:1击败武钢三中首度加冕。同年斩获超级杯冠军，实现双冠伟业。从首届亚军到第二届双冠王，武汉英中用实力证明了自己是锦兰杯最具竞争力的球队之一。</p>
+      </div>
+      <!-- 十一中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🎯</span> 十一中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024第五 · 2025第五/第十一(B队)</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">连续两届"争冠热门"，却两度止步八强——2024遭遇冠军华师一完败、2025遭遇亚军武钢三中点球出局。自带"东道主"光环，2025省实验弃赛风波中身处舆论漩涡中心。</p>
+      </div>
+      <!-- 外国语学校 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🌟</span> 外国语学校</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024季军（并列）· 2025第七</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">初创元老球队之一。2025赛季三场零封，联赛积分榜第2（7分），展现联赛顶级防守实力。&frac14;决赛爆冷0:1惜败吴家山中学，遗憾止步八强。</p>
+      </div>
+      <!-- 新洲一中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🚀</span> 新洲一中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024第九 · 2025第六</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">首支远城区参赛球队，队员们为参赛"远征"城区自订酒店备赛，展现坚强毅力。2024分入死亡小组出局，2025迈出历史一步晋级八强。2026两校区将一分为二独立参赛。</p>
+      </div>
+      <!-- 十四中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🔥</span> 十四中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2025新军 · 2025第九</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">2025两新军之一。赛前友谊赛未尝一败，联赛展现统治级表现（第5名 5分），却在附加赛爆冷被垫底的常青一中点球淘汰，草草结束首届旅程。期待2026再战。</p>
+      </div>
+      <!-- 吴家山中学 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">⚡</span> 吴家山中学</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2025殿军</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">2025年以联赛第11名进入附加赛，点球淘汰光谷未来，¼决赛1:0力克联赛第2名外国语学校闯入四强，半决赛点球惜败武汉英中，季军赛0:4不敌华师一附中，最终获得殿军，堪称当届最大黑马。</p>
+      </div>
+      <!-- 省实验 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">📋</span> 省实验</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024第五 · 2025第十二</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">连续两届参赛。2025联赛阶段因违反赛事规定被严厉扣分禁赛，附加赛前夕选择弃赛，在线上引发舆论风波。锦兰杯友谊性氛围基调经此得以升华。</p>
+      </div>
+      <!-- 常青一中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🎯</span> 常青一中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024第十一 · 2025第八</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">2025联赛阶段排名垫底（第12），但晋级附加赛中点球爆冷淘汰联赛第5名十四中，随后打入八强，展现了足球的魅力——排名永远不能代表一切。</p>
+      </div>
+      <!-- 光谷未来 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🌟</span> 光谷未来</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024八强 · 2025第十</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">连续两届参赛。2025联赛排名第6进入附加赛，与吴家山中学战至点球大战遗憾落败。2026年将派出AB两队参赛，扩大锦兰杯版图。</p>
+      </div>
+      <!-- 武汉一中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">📌</span> 武汉一中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024第七</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">首届锦兰杯参赛球队，最终排名第7。为赛事的初创与探索贡献了力量。</p>
+      </div>
+      <!-- 十二中 -->
+      <div class="panel" style="padding:20px;">
+        <h3 style="color:var(--gold); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🔄</span> 十二中</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">2024第十二</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;">首届锦兰杯参赛球队，为赛事的初创与探索贡献了力量。</p>
+      </div>
+      <!-- 2026新军 -->
+      <div class="panel" style="padding:20px; border:2px dashed var(--blue-light); background:var(--blue-pale);">
+        <h3 style="color:var(--blue); display:flex; align-items:center; gap:8px;"><span style="font-size:1.3em;">🆕</span> 2026新军</h3>
+        <p style="font-size:0.82em; color:var(--text-light); margin-bottom:10px;">即将首次亮相锦兰杯</p>
+        <p style="font-size:0.9em; color:var(--text); line-height:1.8;"><strong>晴川高中、武汉六中、华科附中</strong>将成为2026锦兰杯新军，书写下属于他们的首篇故事。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== OVERLAY ======== -->
+<div class="overlay" id="overlay">
+  <div class="overlay-ball"></div>
+  <div class="overlay-text" id="overlayText">抽签中&#8230;</div>
+</div>
+
+<!-- ======== TOAST ======== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================
+// DATA
+// ==========================================
+const TEAMS = [
+  { name:'华师一附中',  school:'华师一附中' },
+  { name:'十一中B队',   school:'十一中' },
+  { name:'华科附中',    school:'华科附中' },
+  { name:'新一阳逻',    school:'新一' },
+  { name:'十一中',      school:'十一中' },
+  { name:'新一邾城',    school:'新一' },
+  { name:'武钢三中',    school:'武钢三中' },
+  { name:'省实验',      school:'省实验' },
+  { name:'武汉英中',    school:'武汉英中' },
+  { name:'光谷未来B队', school:'光谷未来' },
+  { name:'外国语学校',  school:'外国语学校' },
+  { name:'经开一中',    school:'经开一中' },
+  { name:'晴川高中',    school:'晴川高中' },
+  { name:'武汉六中',    school:'武汉六中' },
+  { name:'武汉英中联队', school:'武汉英中' },
+  { name:'待定',        school:'待定' }
+];
+const NAMES = TEAMS.map(function(t){return t.name;});
+
+const AVOID = {
+  '十一中':['十一中','十一中B队'],
+  '新一':['新一阳逻','新一邾城'],
+  '武汉英中':['武汉英中','武汉英中联队']
+};
+
+function schoolGroup(name) {
+  for(var k in AVOID) {
+    if(AVOID[k].indexOf(name)!==-1) return k;
+  }
+  return null;
+}
+function shouldAvoid(a,b) {
+  var ga=schoolGroup(a), gb=schoolGroup(b);
+  return ga && ga===gb;
+}
+
+var schedule = null;
+
+// ==========================================
+// UI HELPERS
+// ==========================================
+function toast(msg,err) {
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(err?' error':'');
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2800);
+}
+function showOverlay(text) {
+  document.getElementById('overlayText').textContent=text||'抽签中\u2026';
+  document.getElementById('overlay').classList.add('active');
+}
+function hideOverlay() { document.getElementById('overlay').classList.remove('active'); }
+function shuffle(a) {
+  var r=[].concat(a);
+  for(var i=r.length-1;i>0;i--) {
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=r[i]; r[i]=r[j]; r[j]=tmp;
+  }
+  return r;
+}
+function randInt(max) { return Math.floor(Math.random()*max); }
+
+// ==========================================
+// TEAMS DISPLAY
+// ==========================================
+function renderTeams() {
+  document.getElementById('teamsGrid').innerHTML=TEAMS.map(function(t,i){
+    var sg=schoolGroup(t.name);
+    return '<div class="team-card"><div class="team-card-num">'+(i+1)+'</div><span class="team-card-name">'+t.name+'</span>'+(sg?'<span class="team-card-tag">同校</span>':'')+'</div>';
+  }).join('');
+}
+function toggleTeams() {
+  var g=document.getElementById('teamsGrid');
+  var t=document.getElementById('teamsToggle');
+  g.classList.toggle('expanded');
+  t.classList.toggle('open');
+}
+
+// ==========================================
+// DRAW ALGORITHM (PRESERVED EXACTLY)
+// ==========================================
+function genRound(pool, used) {
+  var best = null, bestScore = -1;
+  for(var a=0;a<50;a++) {
+    var avail=[].concat(pool);
+    var matches=[];
+    var newCnt=0;
+    var ok=true;
+    for(var s=0;s<200 && avail.length>=2;s++) {
+      var shuf=shuffle(avail);
+      var found=false;
+      for(var i=0;i<shuf.length-1;i++) {
+        var x=shuf[i], y=shuf[i+1];
+        if(shouldAvoid(x,y)) continue;
+        if(used.has([x,y].sort().join('|'))) continue;
+        if(matches.some(function(m){return m[0]===x||m[1]===x||m[0]===y||m[1]===y;})) continue;
+        matches.push([x,y]); newCnt++;
+        avail.splice(avail.indexOf(x),1);
+        avail.splice(avail.indexOf(y),1);
+        found=true; break;
+      }
+      if(!found) {
+        for(var i2=0;i2<shuf.length-1;i2++) {
+          var x2=shuf[i2], y2=shuf[i2+1];
+          if(shouldAvoid(x2,y2)) continue;
+          if(matches.some(function(m){return m[0]===x2||m[1]===x2||m[0]===y2||m[1]===y2;})) continue;
+          matches.push([x2,y2]);
+          avail.splice(avail.indexOf(x2),1);
+          avail.splice(avail.indexOf(y2),1);
+          found=true; break;
+        }
+      }
+      if(!found) { ok=false; break; }
+    }
+    if(ok && matches.length > (best?best.matches.length:0)) {
+      best={matches:matches,newCnt:newCnt};
+      if(matches.length===pool.length/2) break;
+    }
+  }
+  return best;
+}
+
+function genSchedule() {
+  var sched=[];
+  var used=new Set();
+  for(var r=0;r<3;r++) {
+    var result=genRound([].concat(NAMES),used);
+    if(result && result.matches.length===8) {
+      result.matches.forEach(function(m){used.add([].concat(m).sort().join('|'));});
+      sched.push(result.matches.map(function(m){return {home:m[0],away:m[1]};}));
+    } else {
+      sched.push([]);
+    }
+  }
+  return sched;
+}
+
+// ==========================================
+// DRAW UI
+// ==========================================
+function startLeagueDraw() {
+  showOverlay('\u6b63\u5728\u62bd\u53d6\u8054\u8d5b\u8d5b\u7a0b\u2026');
+  document.getElementById('leagueDrawBtn').disabled=true;
+  setTimeout(function(){
+    schedule=genSchedule();
+    hideOverlay();
+    document.getElementById('leagueDrawBtn').disabled=false;
+    if(!schedule.every(function(r){return r.length===8;})) {
+      schedule=null;
+      toast('\u8d5b\u7a0b\u751f\u6210\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5',true);
+      return;
+    }
+    showLeague();
+    showPlayoff();
+    document.getElementById('fmt1').className='format-step done';
+    document.getElementById('fmt2').className='format-step active';
+    toast('\u8054\u8d5b\u8d5b\u7a0b\u5df2\u751f\u6210');
+    document.getElementById('playoffPanel').scrollIntoView({behavior:'smooth'});
+    renderScheduleActual(); // also update schedule tab
+  },1800);
+}
+
+function showLeague() {
+  var el=document.getElementById('leagueResults');
+  var h='';
+  schedule.forEach(function(round,ri){
+    h+='<div class="round-block"><div class="round-header"><span class="round-tag">\u7b2c '+(ri+1)+' \u8f6e</span><span class="round-meta">'+round.length+' \u573a\u6bd4\u8d5b</span></div><div class="match-list">';
+    round.forEach(function(m,mi){
+      h+='<div class="match-row"><div class="match-idx">'+(mi+1)+'</div><div class="match-body"><div class="match-team">'+m.home+'</div><span class="match-vs">VS</span><div class="match-team">'+m.away+'</div></div></div>';
+    });
+    h+='</div></div>';
+  });
+  el.innerHTML=h;
+  el.style.display='block';
+  document.getElementById('leagueActions').style.display='flex';
+}
+
+function showPlayoff() {
+  if(!schedule) return;
+  var pb=document.getElementById('playoffBracket');
+  var kb=document.getElementById('knockoutBracket');
+  var pairs=[[5,12],[6,11],[7,10],[8,9]];
+  var h='<p style="color:var(--text-light); font-size:0.9em; margin-bottom:14px;">\u8054\u8d5b\u7ed3\u675f\u540e\u6839\u636e\u6392\u540d\u81ea\u52a8\u914d\u5bf9</p><div class="bracket-round"><div class="bracket-title">\u6d3b\u8d5b\u9644\u52a0\u8d5b</div><div class="bracket-grid">';
+  pairs.forEach(function(p){
+    h+='<div class="bracket-item"><div class="bracket-rank top">'+p[0]+'</div><div class="bracket-body"><div class="bracket-team">\u7b2c'+p[0]+'\u540d</div><span class="bracket-vs">VS</span><div class="bracket-team">\u7b2c'+p[1]+'\u540d</div></div><div class="bracket-rank">'+p[1]+'</div></div>';
+  });
+  h+='</div></div>';
+  pb.innerHTML=h;
+
+  var ko=[['\u8054\u8d5b\u7b2c1\u540d','\u9644\u52a0\u8d5b\u80dc\u8005 (8v9)'],['\u8054\u8d5b\u7b2c2\u540d','\u9644\u52a0\u8d5b\u80dc\u8005 (7v10)'],['\u8054\u8d5b\u7b2c3\u540d','\u9644\u52a0\u8d5b\u80dc\u8005 (6v11)'],['\u8054\u8d5b\u7b2c4\u540d','\u9644\u52a0\u8d5b\u80dc\u8005 (5v12)']];
+  var kh='<div class="bracket-round"><div class="bracket-title">8\u5f3a\u6dd8\u6c70\u8d5b\uff08\u56fa\u5b9a\u5bf9\u9635\uff09</div><div class="bracket-grid">';
+  ko.forEach(function(t,i){
+    kh+='<div class="bracket-item"><div class="bracket-rank top">'+String.fromCharCode(65+i)+'</div><div class="bracket-body"><div class="bracket-team">'+t[0]+'</div><span class="bracket-vs">VS</span><div class="bracket-team">'+t[1]+'</div></div></div>';
+  });
+  kh+='</div></div>';
+  kh+='<div class="bracket-round"><div class="bracket-title">\u534a\u51b3\u8d5b</div><div class="bracket-grid"><div class="bracket-item" style="opacity:0.6;"><div class="bracket-rank">E</div><div class="bracket-body"><div class="bracket-team">A\u7ec4\u80dc\u8005</div><span class="bracket-vs">VS</span><div class="bracket-team">B\u7ec4\u80dc\u8005</div></div></div><div class="bracket-item" style="opacity:0.6;"><div class="bracket-rank">F</div><div class="bracket-body"><div class="bracket-team">C\u7ec4\u80dc\u8005</div><span class="bracket-vs">VS</span><div class="bracket-team">D\u7ec4\u80dc\u8005</div></div></div></div></div>';
+  kh+='<div class="bracket-round"><div class="bracket-title">\u51b3\u8d5b</div><div class="bracket-grid"><div class="bracket-item final"><div class="bracket-rank gold">&#x1F3C6;</div><div class="bracket-body"><div class="bracket-team">E\u7ec4\u80dc\u8005</div><span class="bracket-vs">VS</span><div class="bracket-team">F\u7ec4\u80dc\u8005</div></div></div></div></div>';
+  kb.innerHTML=kh;
+}
+
+function resetAll() {
+  schedule=null;
+  document.getElementById('leagueResults').style.display='none';
+  document.getElementById('leagueResults').innerHTML='';
+  document.getElementById('leagueActions').style.display='none';
+  document.getElementById('playoffBracket').innerHTML='<p style="color:var(--text-light); text-align:center; padding:30px; font-size:0.9em;">\u8bf7\u5148\u5b8c\u6210\u8054\u8d5b\u9636\u6bb5\u62bd\u7b7e</p>';
+  document.getElementById('knockoutBracket').innerHTML='';
+  document.getElementById('fmt1').className='format-step active';
+  document.getElementById('fmt2').className='format-step';
+  document.getElementById('fmt3').className='format-step';
+  toast('\u5df2\u91cd\u7f6e');
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderScheduleDefault();
+}
+
+function exportLeague() {
+  if(!schedule) { toast('暂无赛程',true); return; }
+  var t='2026锦兰杯高中足球邀请赛（武汉）\n══════════════════════\n【联赛赛程】\n\n';
+  schedule.forEach(function(r,ri){
+    t+='▸ 第'+(ri+1)+'轮\n';
+    r.forEach(function(m,mi){t+='  '+(mi+1)+'. '+m.home+'  VS  '+m.away+'\n';});
+    t+='\n';
+  });
+  t+='══════════════════════\n';
+  t+='【晋级规则】\n  联赛第1-4名 → 直接8强\n  联赛第5-12名 → 附加赛\n';
+  t+='【淘汰赛固定对阵】\n  联赛1st vs 附加赛(8v9)\n  联赛2nd vs 附加赛(7v10)\n  联赛3rd vs 附加赛(6v11)\n  联赛4th vs 附加赛(5v12)\n';
+  navigator.clipboard.writeText(t).then(function(){toast('已复制');}).catch(function(){toast('复制失败',true);});
+}
+
+// ==========================================
+// NEWS DATA
+// ==========================================
+var NEWS_DATA=[
+  {date:'即将开赛',tag:'公告',title:'锦兰杯参赛队伍公布，16支球队集结武汉',content:'<p>2026锦兰杯高中足球邀请赛（武汉）参赛队伍名单今日正式公布。来自武汉市及周边地区的16支高中足球队将齐聚武汉，共同角逐本届赛事的冠军奖杯。</p><p>本届赛事参赛队伍涵盖华师一附中、武汉六中、武钢三中、外国语学校、省实验、华科附中、十一中等多所武汉知名高中学校。赛事组委会表示，本届赛事参赛队伍整体实力较上届有显著提升，竞争将更加激烈。</p><p>赛事将于2026年高考后正式开赛，首轮比赛将在各校主场同时打响。让我们拭目以待，见证武汉高中足球少年的风采！</p>'},
+  {date:'近期',tag:'活动',title:'抽签仪式即将举行',content:'<p>2026锦兰杯高中足球邀请赛（武汉）抽签仪式将于近期举行。届时将确定16支参赛队伍的联赛分组对阵及后续赛程安排。</p><p>抽签仪式将采用公开、公平、公正的原则，全程录像并对外公布。赛事组委会特别强调了"同校回避"规则，确保来自同一学校的队伍在联赛阶段不会相遇。</p><p>抽签结果将在仪式结束后通过官方渠道第一时间公布。各参赛队伍及关注本届赛事的球迷朋友们敬请期待。</p>'},
+  {date:'2026-04-20',tag:'球队',title:'武汉英中：卫冕冠军全力备战新赛季',content:'<p>作为2025赛季锦兰杯的冠军得主，武汉英中足球队正在积极备战2026年的卫冕之旅。球队主教练表示，虽然夺得了上赛季冠军，但全队没有任何松懈。</p><p>上赛季，武汉英中以出色的表现一路过关斩将，在决赛中点球3:1击败武钢三中夺魁。值得一提的是，武汉英中也是2024年首届赛事的亚军得主，连续两届闯入决赛，底蕴深厚。</p><p>新赛季，武汉英中保留了核心阵容，目标明确——力争卫冕，续写辉煌。</p>'},
+  {date:'筹备中',tag:'筹备',title:'赛事筹备工作全面启动',content:'<p>2026锦兰杯高中足球邀请赛（武汉）筹备工作已全面启动。赛事组委会表示，本届赛事将在场地设施、赛事组织、裁判安排等方面进行全面升级。</p><p>本届赛事将使用武汉市多个标准足球场地，包括各参赛学校主场和部分公共体育场。赛事各项保障工作正在有序推进中。</p><p>组委会还透露，本届赛事将引入更为科学的赛程编排系统和数据统计服务，为参赛队伍和观众提供更好的赛事体验。更多赛事信息将陆续公布。</p>'},
+  {date:'2026-04-10',tag:'球队',title:'武汉六中：传统劲旅蓄势待发',content:'<p>武汉六中是武汉本地传统足球强校，拥有深厚的足球底蕴和热情的校园球迷群体。作为连续两届受邀参赛的球队，他们在今年的16支参赛队伍中备受关注。</p><p>球队在休赛期进行了多场友谊赛磨合阵容，整体配合更加默契。老队员的丰富经验与年轻球员的冲劲相辅相成，让这支队伍充满竞争力。</p><p>主场作战的优势将成为他们前进的重要助力。新赛季，武汉六中的目标十分明确——向冠军发起冲击。</p>'}
+];
+
+// ==========================================
+// SCHEDULE RENDERING
+// ==========================================
+var SCHEDULE_PLACEHOLDER=[
+  {round:'第一轮',date:'6月中旬',matches:[
+    {time:'14:00',venue:'华师一附中足球场',home:'华师一附中',away:'武汉英中'},
+    {time:'14:00',venue:'武汉六中足球场',home:'武汉六中',away:'晴川高中'},
+    {time:'14:00',venue:'外国语学校足球场',home:'外国语学校',away:'经开一中'},
+    {time:'14:00',venue:'武钢三中足球场',home:'武钢三中',away:'光谷未来B队'},
+    {time:'15:30',venue:'省实验足球场',home:'省实验',away:'十一中'},
+    {time:'15:30',venue:'华科附中足球场',home:'华科附中',away:'十一中B队'},
+    {time:'15:30',venue:'新一阳逻足球场',home:'新一阳逻',away:'武汉英中联队'},
+    {time:'15:30',venue:'新一邾城足球场',home:'新一邾城',away:'待定'}
+  ]},
+  {round:'第二轮',date:'6月中旬',matches:[
+    {time:'14:00',venue:'华师一附中足球场',home:'华师一附中',away:'武钢三中'},
+    {time:'14:00',venue:'武汉六中足球场',home:'武汉六中',away:'省实验'},
+    {time:'14:00',venue:'外国语学校足球场',home:'外国语学校',away:'华科附中'},
+    {time:'14:00',venue:'晴川高中足球场',home:'晴川高中',away:'武汉英中联队'},
+    {time:'15:30',venue:'经开一中足球场',home:'经开一中',away:'待定'},
+    {time:'15:30',venue:'光谷未来足球场',home:'光谷未来B队',away:'十一中B队'},
+    {time:'15:30',venue:'十一中足球场',home:'十一中',away:'新一阳逻'},
+    {time:'15:30',venue:'武汉英中足球场',home:'武汉英中',away:'新一邾城'}
+  ]},
+  {round:'第三轮',date:'6月中下旬',matches:[
+    {time:'14:00',venue:'华师一附中足球场',home:'华师一附中',away:'外国语学校'},
+    {time:'14:00',venue:'武汉六中足球场',home:'武汉六中',away:'华科附中'},
+    {time:'14:00',venue:'武钢三中足球场',home:'武钢三中',away:'省实验'},
+    {time:'14:00',venue:'晴川高中足球场',home:'晴川高中',away:'待定'},
+    {time:'15:30',venue:'经开一中足球场',home:'经开一中',away:'武汉英中'},
+    {time:'15:30',venue:'光谷未来足球场',home:'光谷未来B队',away:'十一中'},
+    {time:'15:30',venue:'十一中足球场',home:'十一中B队',away:'新一阳逻'},
+    {time:'15:30',venue:'武汉英中足球场',home:'武汉英中联队',away:'新一邾城'}
+  ]}
+];
+
+function renderScheduleDefault() {
+  // always delegate to renderScheduleActual to check draw state
+  renderScheduleActual();
+}
+
+function renderScheduleActual() {
+  var el = document.getElementById('scheduleGrid');
+  if (!el) return;
+  if (!schedule) {
+    el.innerHTML = '<div style="text-align:center; padding:50px; color:var(--text-light);">请先在"抽签系统"页面完成联赛抽签<br>赛程将自动同步至本页</div>';
+    return;
+  }
+  var data=JSON.parse(JSON.stringify(SCHEDULE_PLACEHOLDER));
+  schedule.forEach(function(round,ri){
+    if(data[ri]) {
+      round.forEach(function(m,mi){
+        if(data[ri].matches[mi]) {
+          data[ri].matches[mi].home=m.home;
+          data[ri].matches[mi].away=m.away;
+        }
+      });
+    }
+  });
+  renderScheduleFrom(data);
+}
+
+function renderScheduleFrom(data) {
+  var el=document.getElementById('scheduleGrid');
+  if(!el) return;
+  var h='';
+  data.forEach(function(r){
+    h+='<div class="sch-round"><div class="sch-round-header"><h3>'+r.round+'</h3><span>'+r.date+'</span></div><table class="sch-table"><thead><tr><th>时间</th><th>主队</th><th>比分</th><th>客队</th><th>场地</th></tr></thead><tbody>';
+    r.matches.forEach(function(m){
+      h+='<tr><td>'+m.time+'</td><td><strong>'+m.home+'</strong></td><td style="text-align:center;"><span class="sch-status upcoming">即将开赛</span></td><td><strong>'+m.away+'</strong></td><td style="color:var(--text-light);font-size:0.85em;">'+m.venue+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  el.innerHTML=h;
+  // also add playoff & knockout schedule after draw if available
+  if(schedule) {
+    h+='<div class="sch-round"><div class="sch-round-header"><h3>附加赛 & 淘汰赛</h3><span>6月中下旬</span></div><table class="sch-table"><thead><tr><th>阶段</th><th>对阵说明</th><th>时间</th></tr></thead><tbody>';
+    h+='<tr><td>附加赛</td><td>第5名 vs 第12名 | 第6名 vs 第11名 | 第7名 vs 第10名 | 第8名 vs 第9名</td><td>联赛结束后</td></tr>';
+    h+='<tr><td>8强赛</td><td>第1名 vs 附加赛胜者 | 第2名 vs 附加赛胜者 | 第3名 vs 附加赛胜者 | 第4名 vs 附加赛胜者</td><td>待定</td></tr>';
+    h+='<tr><td>半决赛</td><td>8强赛A/B组胜者 | 8强赛C/D组胜者</td><td>待定</td></tr>';
+    h+='<tr><td>决赛</td><td>半决赛胜者</td><td>待定</td></tr>';
+    h+='</tbody></table></div>';
+    el.innerHTML=h;
+  }
+}
+
+// ==========================================
+// NEWS RENDERING
+// ==========================================
+function renderNews() {
+  var el=document.getElementById('newsGrid');
+  if(!el) return;
+  var h='';
+  NEWS_DATA.forEach(function(article,i){
+    var icons=['🏫','🎯','🏆','⚽','🔥'];
+    h+='<div class="news-card" onclick="openNewsModal('+i+')"><div class="news-card-img"><span class="icon">'+icons[i%icons.length]+'</span></div><div class="news-card-body"><div class="news-card-date">'+article.date+'</div><div class="news-card-title">'+article.title+'</div><div class="news-card-excerpt">'+article.content.replace(/<[^>]*>/g,'').substring(0,120)+'…</div><span class="news-card-tag">'+article.tag+'</span></div></div>';
+  });
+  el.innerHTML=h;
+
+  // home page preview
+  var homeEl=document.getElementById('homeNewsGrid');
+  if(homeEl) {
+    var hh='';
+    NEWS_DATA.slice(0,3).forEach(function(article,i){
+      hh+='<div class="news-mini-card" onclick="switchPage(\'news\')"><div class="news-mini-date">'+article.date+'</div><div class="news-mini-title">'+article.title+'</div><div class="news-mini-excerpt">'+article.content.replace(/<[^>]*>/g,'').substring(0,80)+'…</div></div>';
+    });
+    homeEl.innerHTML=hh;
+  }
+}
+
+function openNewsModal(idx) {
+  var a=NEWS_DATA[idx];
+  if(!a) return;
+  document.getElementById('newsModalDate').textContent=a.date+' · '+a.tag;
+  document.getElementById('newsModalTitle').textContent=a.title;
+  document.getElementById('newsModalBody').innerHTML=a.content;
+  document.getElementById('newsModal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeNewsModal() {
+  document.getElementById('newsModal').classList.remove('active');
+  document.body.style.overflow='';
+}
+// close modal on backdrop click
+document.addEventListener('click',function(e){
+  var m=document.getElementById('newsModal');
+  if(m && m.classList.contains('active') && e.target===m) closeNewsModal();
+});
+
+// ==========================================
+// STORIES DATA & RENDERING
+// ==========================================
+var STORIES_DATA=[
+  {tag:'经典战役',title:'大雨中的恩怨与和解：武钢三中 vs 武汉英中',text:'2024锦兰杯半决赛，武钢三中与武汉英中在大雨环境下争夺决赛资格。由于裁判资源有限，两队在场内外磨拳擦掌，最终爆发激烈冲突，引爆了首届赛事最大的舆论风波。然而时间是最好的解药，两队其后达成和解，命运的安排让双方在2025年决赛再度会师。武汉英中点球3:1获胜，用竞技精神为这段恩怨画上完美句号。'},
+  {tag:'豪门终结',title:'11场不败金身告破：武钢三中改写历史',text:'华师一附中自2024首届赛事以来，跨届保持11场不败的恐怖纪录。2025年半决赛，武钢三中1:0力克华师一附中，亲手终结了这一传奇纪录。这场比赛不仅是一场胜负，更标志着锦兰杯从"一家独大"走向群雄逐鹿的新格局。'},
+  {tag:'赛事故事',title:'弃赛风波：省实验的抉择与赛事的成长',text:'2025赛季联赛阶段，省实验因违反赛事规定被严厉扣分禁赛，晋级附加赛前夕选择弃赛，在线上对主办方与十一中发起"舆论战"，波及多校甚至扩散至校园墙。这一事件让各队深刻反思竞技与友谊的边界，最终在各队队长一致支持下赛事继续推进，锦兰杯的友谊性基调经此升华。'},
+  {tag:'远征精神',title:'远城区的足球梦：新洲一中的远征之旅',text:'作为锦兰杯首支远城区参赛球队，新洲一中队员们连续两届"远征"城区，自订酒店就近备赛。2024年分入死亡小组遗憾出局，2025年面对省实验弃赛得以晋级八强，却在\u00bc决赛遭遇豪门华师一附中再次出局。2026年新洲一中两校区将一分为二独立参赛，继续在锦兰杯的舞台上追逐足球梦想。'},
+];
+
+function renderStories() {
+  var el=document.getElementById('storiesGrid');
+  if(!el) return;
+  var icons=['🏆','⚡','🤝','🌟'];
+  var h='';
+  STORIES_DATA.forEach(function(s,i){
+    h+='<div class="story-card"><div class="story-card-img"><span class="icon">'+icons[i%icons.length]+'</span></div><div class="story-card-body"><span class="story-card-tag">'+s.tag+'</span><div class="story-card-title">'+s.title+'</div><div class="story-card-text">'+s.text+'</div></div></div>';
+  });
+  el.innerHTML=h;
+}
+
+// ==========================================
+// REGISTRATION (static version - no backend needed)
+// ==========================================
+function submitRegister() {
+  var name=document.getElementById('r_name').value.trim();
+  var school=document.getElementById('r_school').value.trim();
+  var captain=document.getElementById('r_captain').value.trim();
+  var phone=document.getElementById('r_phone').value.trim();
+  var wechat=document.getElementById('r_wechat').value.trim();
+  var count=document.getElementById('r_count').value;
+  var players=document.getElementById('r_players').value.trim();
+  var note=document.getElementById('r_note').value.trim();
+  var result=document.getElementById('regResult');
+  var btn=document.getElementById('regBtn');
+  if(!name||!school||!captain||!phone) {
+    result.innerHTML='<span style="color:var(--red);">请填写所有必填项</span>';
+    return;
+  }
+  // Format registration info for copy
+  var info = '【锦兰杯报名】\n';
+  info += '球队：' + name + '\n';
+  info += '学校：' + school + '\n';
+  info += '队长：' + captain + '\n';
+  info += '电话：' + phone + '\n';
+  if(wechat) info += '微信：' + wechat + '\n';
+  if(count) info += '人数：' + count + '\n';
+  if(players) info += '队员：\n' + players + '\n';
+  if(note) info += '备注：' + note + '\n';
+  info += '\n—— 请将以上信息发送给主办方完成报名 ——';
+
+  // Copy to clipboard
+  navigator.clipboard.writeText(info).then(function() {
+    result.innerHTML = '<span style="color:#166534;">✅ 报名信息已复制！请发送给主办方完成报名</span>' +
+      '<br><span style="font-size:0.82em;color:var(--text-light);">📧 QQ：3766853664 &nbsp; 💬 微信：whereveryouare18</span>';
+    // Clear form
+    document.querySelectorAll('#page-register .reg-input').forEach(function(e){ e.value=''; });
+  }).catch(function() {
+    // fallback: show textarea
+    result.innerHTML = '<span style="color:#166534;">✅ 请复制以下信息发送给主办方：</span>' +
+      '<textarea style="width:100%;margin-top:8px;padding:10px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.88em;height:200px;" readonly>' + info + '</textarea>' +
+      '<br><span style="font-size:0.85em;color:var(--text-light);">📧 QQ：3766853664 &nbsp; 💬 微信：whereveryouare18</span>';
+  });
+}
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+function switchPage(page) {
+  // hide all pages
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  // show target
+  var el=document.getElementById('page-'+page);
+  if(el) el.classList.add('active');
+  // update nav
+  var links=document.querySelectorAll('.nav-links a');
+  for(var i2=0;i2<links.length;i2++) links[i2].classList.remove('active');
+  var activeLink=document.querySelector('.nav-links a[data-page="'+page+'"]');
+  if(activeLink) activeLink.classList.add('active');
+  // close mobile menu
+  document.getElementById('navLinks').classList.remove('open');
+  // scroll to top
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// close mobile menu on link click
+document.addEventListener('click',function(e){
+  var links=document.getElementById('navLinks');
+  if(links && links.classList.contains('open')) {
+    var isLink=e.target.closest('.nav-links a');
+    var isHamburger=e.target.closest('.nav-hamburger');
+    if(isLink && !isHamburger) links.classList.remove('open');
+  }
+});
+
+// ==========================================
+// KEYBOARD SHORTCUTS
+// ==========================================
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') {
+    var m=document.getElementById('newsModal');
+    if(m && m.classList.contains('active')) closeNewsModal();
+  }
+});
+
+// ==========================================
+// INIT
+// ==========================================
+renderTeams();
+renderScheduleDefault();
+renderNews();
+renderStories();
+</script>
+
+<footer style="background:var(--white); border-top:1px solid var(--border); padding:32px 0; margin-top:40px; text-align:center;">
+  <div class="container">
+    <p style="font-size:1.1em; font-weight:700; color:var(--gold); letter-spacing:2px; margin-bottom:12px;">繁花似锦 · 玉立如兰</p>
+    <p style="font-size:0.88em; color:var(--text-light); margin-bottom:16px;">2026锦兰杯高中足球邀请赛（武汉） · 组委会联系方式</p>
+    <div style="display:flex; justify-content:center; gap:24px; flex-wrap:wrap; font-size:0.9em;">
+      <span>📧 QQ：3766853664</span>
+      <span>💬 微信：whereveryouare18</span>
+      <span>📺 B站：锦兰杯官方</span>
+    </div>
+    <p style="font-size:0.78em; color:var(--text-light); margin-top:16px;">赛事由华中科技大学新闻与信息传播学院学生 · 华科足协成员联合主办 &nbsp;|&nbsp; 赛徽设计：谢子薇</p>
+    <p style="font-size:0.75em; color:var(--text-light); margin-top:4px;">&copy; 2024–2026 锦兰杯 JinLan Cup</p>
+  </div>
+</footer>
+
+</body>
+</html>
